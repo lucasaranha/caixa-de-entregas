@@ -282,7 +282,7 @@ h1 mark::before{
       <h1 id="titulo">Entregue sua <mark>atividade</mark> por aqui.</h1>
       <p class="lede">Preencha seu nome, escolha sua série e anexe o arquivo. O comprovante aparece na hora, sem precisar mandar e-mail.</p>
       <dl class="specs">
-        <div><dt>Formatos</dt><dd>PDF, Word, PowerPoint e imagens (JPG, PNG, HEIC)</dd></div>
+        <div><dt>Formatos</dt><dd>PDF, Word, Excel (XLS, XLSX, CSV), PowerPoint e imagens (JPG, PNG, HEIC)</dd></div>
         <div><dt>Tamanho</dt><dd>Até 10 MB por arquivo, até 5 arquivos por entrega</dd></div>
         <div><dt>Comprovante</dt><dd>Sai na tela com número de protocolo, data e hora</dd></div>
       </dl>
@@ -333,7 +333,7 @@ h1 mark::before{
               </span>
             </span>
             <input class="sr-input" id="arquivo" name="arquivo" type="file" multiple
-              accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.ppt,.pptx,.odp,.xls,.xlsx,.jpg,.jpeg,.png,.heic,.heif,.webp,.gif,image/*"
+              accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.ppt,.pptx,.odp,.xls,.xlsx,.xlsm,.csv,.ods,.jpg,.jpeg,.png,.heic,.heif,.webp,.gif,image/*"
               aria-labelledby="arquivo-label arquivo-dica" aria-describedby="arquivo-erro">
           </label>
           <ul class="files" id="lista" aria-label="Arquivos anexados"></ul>
@@ -383,7 +383,7 @@ h1 mark::before{
 <script src="config.js"></script>
 <script>
 (function () {
-  var ACCEPT = ['pdf','doc','docx','odt','rtf','txt','ppt','pptx','odp','xls','xlsx','jpg','jpeg','png','heic','heif','webp','gif'];
+  var ACCEPT = ['pdf','doc','docx','odt','rtf','txt','ppt','pptx','odp','xls','xlsx','xlsm','csv','ods','jpg','jpeg','png','heic','heif','webp','gif'];
   var LIMITE_MB = 10;
   var MAX_BYTES = LIMITE_MB * 1024 * 1024;
   var MAX_FILES = 5;
@@ -424,7 +424,7 @@ h1 mark::before{
     for (var k = 0; k < novos.length; k++) {
       var f = novos[k];
       if (ACCEPT.indexOf(ext(f.name)) < 0) {
-        problems.push('“' + f.name + '” não é um formato aceito. Envie PDF, Word, PowerPoint ou imagem.');
+        problems.push('“' + f.name + '” não é um formato aceito. Envie PDF, Word, Excel, PowerPoint ou imagem.');
         continue;
       }
       if (f.size === 0) {

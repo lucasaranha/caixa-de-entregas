@@ -22,7 +22,8 @@ const MAX_ARQUIVOS = 5;
 // As chaves precisam ser iguais aos "value" da lista de séries no Index.html.
 const SERIES = {
   '1ano': '1º ano',
-  '2ano': '2º ano'
+  '2ano': '2º ano',
+  'analise-dados': 'Assistente de Análise de Dados'
 };
 
 const TIPOS = {
@@ -37,6 +38,9 @@ const TIPOS = {
   odp: 'application/vnd.oasis.opendocument.presentation',
   xls: 'application/vnd.ms-excel',
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  xlsm: 'application/vnd.ms-excel.sheet.macroEnabled.12',
+  csv: 'text/csv',
+  ods: 'application/vnd.oasis.opendocument.spreadsheet',
   jpg: 'image/jpeg',
   jpeg: 'image/jpeg',
   png: 'image/png',
@@ -97,7 +101,7 @@ function enviarArquivo_(envio) {
   const original = limparArquivo_(envio.arquivo);
   const ext = extensao_(original);
   if (!TIPOS[ext]) {
-    falha_('“' + original + '” não é um formato aceito. Envie PDF, Word, PowerPoint ou imagem.');
+    falha_('“' + original + '” não é um formato aceito. Envie PDF, Word, Excel, PowerPoint ou imagem.');
   }
   const bytes = Utilities.base64Decode(String(envio.conteudo || ''));
   if (!bytes.length) falha_('“' + original + '” está vazio. Escolha o arquivo de novo.');
